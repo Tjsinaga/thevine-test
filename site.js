@@ -116,6 +116,110 @@ if (header && toggle && nav) {
   window.addEventListener('scroll', updateHeader, { passive: true });
 }
 
+const directorModal = document.querySelector('#director-modal');
+
+if (directorModal instanceof HTMLDialogElement) {
+  const directorModalTriggers = document.querySelectorAll('[data-director-modal-trigger]');
+  const directorModalClose = directorModal.querySelector('.director-modal__close');
+  let previousFocus = null;
+  let previousBodyOverflow = '';
+  let closeFallbackTimer = 0;
+  let closeAnimationEndHandler = null;
+
+  directorModalTriggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      if (directorModal.open) {
+        return;
+      }
+
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.classList.add('director-modal-open');
+      directorModal.showModal();
+      directorModalClose?.focus();
+    });
+
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        trigger.click();
+      }
+    });
+  });
+
+  const closeDirectorModal = () => {
+    if (!directorModal.open || directorModal.classList.contains('is-closing')) {
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      directorModal.close();
+      return;
+    }
+
+    directorModal.classList.add('is-closing');
+    const finishClose = () => {
+      window.clearTimeout(closeFallbackTimer);
+      if (closeAnimationEndHandler) {
+        directorModal.removeEventListener('animationend', closeAnimationEndHandler);
+        closeAnimationEndHandler = null;
+      }
+
+      if (directorModal.open) {
+        directorModal.close();
+      }
+    };
+
+    closeAnimationEndHandler = event => {
+      if (event.target === directorModal) {
+        finishClose();
+      }
+    };
+    directorModal.addEventListener('animationend', closeAnimationEndHandler);
+    closeFallbackTimer = window.setTimeout(finishClose, 220);
+  };
+
+  directorModalClose?.addEventListener('click', () => {
+    closeDirectorModal();
+  });
+
+  directorModal.addEventListener('click', event => {
+    if (event.target === directorModal) {
+      closeDirectorModal();
+    }
+  });
+
+  directorModal.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDirectorModal();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && directorModal.open) {
+      event.preventDefault();
+      closeDirectorModal();
+    }
+  });
+
+  directorModal.addEventListener('close', () => {
+    window.clearTimeout(closeFallbackTimer);
+    if (closeAnimationEndHandler) {
+      directorModal.removeEventListener('animationend', closeAnimationEndHandler);
+      closeAnimationEndHandler = null;
+    }
+
+    directorModal.classList.remove('is-closing');
+    document.body.classList.remove('director-modal-open');
+    document.body.style.overflow = previousBodyOverflow;
+
+    if (previousFocus?.isConnected) {
+      previousFocus.focus();
+    }
+
+    previousFocus = null;
+  });
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroVideo = document.querySelector('.hero--video .hero__media');
 

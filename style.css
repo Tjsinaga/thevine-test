@@ -946,6 +946,15 @@ h1 em,
     box-shadow 280ms ease;
 }
 
+.destination-card[data-director-modal-trigger] {
+  cursor: pointer;
+}
+
+.destination-card[data-director-modal-trigger]:focus-visible {
+  outline: 3px solid var(--color-pine);
+  outline-offset: -4px;
+}
+
 .destination-card__image {
   position: relative;
   overflow: hidden;
@@ -2010,6 +2019,199 @@ h1 em,
 
 .director-bio .button {
   margin-top: 24px;
+}
+
+.director-modal {
+  width: min(940px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(820px, calc(100dvh - 40px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(220, 229, 222, 0.9);
+  border-radius: 24px;
+  color: var(--color-ink);
+  background: var(--color-white);
+  box-shadow: 0 28px 90px rgba(13, 35, 29, 0.28);
+}
+
+.director-modal[open] {
+  animation: director-modal-enter 320ms ease-out both;
+}
+
+.director-modal.is-closing {
+  animation: director-modal-exit 180ms ease-in both;
+}
+
+.director-modal::backdrop {
+  background: rgba(15, 34, 29, 0.66);
+  backdrop-filter: blur(4px);
+}
+
+.director-modal__layout {
+  display: grid;
+  min-height: 520px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.director-modal__toolbar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  height: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-content: flex-end;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.director-modal__portrait {
+  position: relative;
+  min-height: 520px;
+  background: var(--color-sage-light);
+}
+
+.director-modal__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.director-modal__content {
+  position: relative;
+  align-self: center;
+  padding: clamp(32px, 5vw, 58px);
+}
+
+.director-modal__content .director-section {
+  padding: 0;
+  background: transparent;
+}
+
+.director-modal__content .director-layout {
+  display: block;
+}
+
+.director-modal__content .director-bio > p:not(.eyebrow, .director-role) {
+  margin: 18px 0 0;
+}
+
+.director-modal__content .eyebrow {
+  margin-bottom: 16px;
+  font-size: 0.68rem;
+}
+
+.director-modal__content h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.director-modal__content .director-role {
+  margin-top: 14px;
+}
+
+.director-modal__close {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 12px 12px 0 0;
+  pointer-events: auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.director-modal__close:hover {
+  background: #f2f6f2;
+}
+
+.director-modal__close:focus-visible {
+  outline: 3px solid var(--color-pine);
+  outline-offset: 3px;
+}
+
+@keyframes director-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes director-modal-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+body.director-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .director-modal {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+
+  .director-modal__layout {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .director-modal__portrait {
+    min-height: 0;
+    height: min(34dvh, 280px);
+  }
+
+  .director-modal__portrait img {
+    min-height: 0;
+    height: 100%;
+    object-position: center 30%;
+  }
+
+  .director-modal__content {
+    padding: 30px 24px 28px;
+  }
+
+  .director-modal__content h2 {
+    padding-right: 36px;
+  }
+
+  .director-modal__close {
+    margin: 12px 12px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .director-modal[open],
+  .director-modal.is-closing {
+    animation: none;
+  }
 }
 
 .team-profile-grid {

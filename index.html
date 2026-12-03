@@ -33,6 +33,7 @@
         <a href="team.html">Our Team</a>
         <a href="healing-stories.html">Healing Stories</a>
         <a href="contact.html">Contact</a>
+        <a link></a>
         <a class="button button--primary button--small" href="booking.html">
           Plan your stay
         </a>
@@ -121,7 +122,7 @@
             </div>
           </article>
 
-          <article class="destination-card">
+          <article class="destination-card" data-director-modal-trigger tabindex="0" role="button" aria-haspopup="dialog" aria-controls="director-modal" aria-label="Learn about Mr I Nyoman Tjager and The Manca Sanctuary">
             <div class="destination-card__image">
               <img src="images/optimized/Wellness_Manca_Resort_1.jpg" alt="Sunset over Tabanan's green countryside and rice terraces" width="1440" height="1800" loading="lazy" decoding="async">
               <span class="destination-card__number">TABANAN</span>
@@ -464,6 +465,30 @@
     </section> -->
 
   </main>
+  <dialog class="director-modal" id="director-modal" aria-modal="true" aria-labelledby="director-modal-title" aria-describedby="director-modal-role">
+    <div class="director-modal__layout">
+      <div class="director-modal__toolbar">
+        <button class="director-modal__close" type="button" aria-label="Close director biography">&times;</button>
+      </div>
+      <div class="director-modal__portrait">
+        <img src="images/director_Nyoman Tjager_pic.jpeg" alt="Portrait of Mr I Nyoman Tjager, Director of The Manca Sanctuary" width="1024" height="1536" loading="lazy" decoding="async">
+        <span class="director-portrait-caption">Mr I Nyoman Tjager</span>
+      </div>
+      <div class="director-modal__content">
+        <section class="director-section" aria-labelledby="director-modal-title">
+          <div class="container director-layout">
+            <div class="director-bio">
+              <p class="eyebrow eyebrow-dark"><span aria-hidden="true"></span> A WARM WELCOME</p>
+              <h2 id="director-modal-title">Welcome to The Manca Sanctuary.</h2>
+              <p class="director-role" id="director-modal-role">Co-Founder &middot; The Manca Sanctuary</p>
+              <p>Nyoman Tjager is an Indonesian citizen and native of Tabanan, Bali, with an exceptional academic and professional background spanning law, economics, and corporate governance. He holds a Bachelor's Degree in Commercial Law from Gadjah Mada University (1976), a Master of Economics from Fordham University, New York (1987), and a Doctoral Degree in Law from Gadjah Mada University (2003). As President Commissioner.</p>
+              <p>Nyoman Tjager will provide strategic governance oversight, leverage his government and private sector networks to facilitate permits and community integration, and ensure the business operates in full compliance with Indonesian law.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
