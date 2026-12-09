@@ -5,14 +5,12 @@ const nav = document.querySelector('#main-nav');
 const backgroundAudio = document.querySelector('#background-audio');
 const heroVideo = document.querySelector('.hero--video .hero__media');
 const mediaToggle = document.querySelector('#hero-media-toggle');
-const mediaLabel = mediaToggle?.querySelector('.hero-media-toggle__label');
 const mediaStatus = document.querySelector('#media-playback-status');
 
 if (
   backgroundAudio instanceof HTMLAudioElement
   && heroVideo instanceof HTMLVideoElement
   && mediaToggle
-  && mediaLabel
   && mediaStatus
 ) {
   backgroundAudio.volume = 0.35;
@@ -27,7 +25,6 @@ if (
     const isPlaying = !backgroundAudio.paused && !heroVideo.paused;
     mediaToggle.setAttribute('aria-pressed', String(isPlaying));
     mediaToggle.setAttribute('aria-label', isPlaying ? 'Pause video and sound' : 'Play video with sound');
-    mediaLabel.textContent = isPlaying ? 'Pause video and sound' : 'Play video with sound';
   };
 
   mediaToggle.addEventListener('click', async () => {
@@ -46,7 +43,6 @@ if (
     isStarting = true;
     mediaToggle.setAttribute('aria-busy', 'true');
     mediaToggle.setAttribute('aria-label', 'Starting video and sound');
-    mediaLabel.textContent = 'Starting...';
     const currentAttempt = ++playAttempt;
 
     try {
