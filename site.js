@@ -3,58 +3,76 @@ const toggle = document.querySelector('#menu-toggle');
 const nav = document.querySelector('#main-nav');
 
 const backgroundAudio = document.querySelector('#background-audio');
-const soundToggle = document.querySelector('#sound-toggle');
-const soundLabel = soundToggle?.querySelector('.sound-toggle__label');
-const soundStatus = document.querySelector('#sound-status');
+const heroVideo = document.querySelector('.hero--video .hero__media');
+const mediaToggle = document.querySelector('#hero-media-toggle');
+const mediaLabel = mediaToggle?.querySelector('.hero-media-toggle__label');
+const mediaStatus = document.querySelector('#media-playback-status');
 
-if (backgroundAudio instanceof HTMLAudioElement && soundToggle && soundLabel && soundStatus) {
+if (
+  backgroundAudio instanceof HTMLAudioElement
+  && heroVideo instanceof HTMLVideoElement
+  && mediaToggle
+  && mediaLabel
+  && mediaStatus
+) {
   backgroundAudio.volume = 0.35;
-  let playRequested = false;
+  let isStarting = false;
+  let playAttempt = 0;
 
-  const updateSoundToggle = isPlaying => {
-    soundToggle.setAttribute('aria-pressed', String(isPlaying));
-    soundToggle.setAttribute(
-      'aria-label',
-      isPlaying ? 'Turn background sound off' : 'Turn background sound on',
-    );
-    soundLabel.textContent = isPlaying ? 'Sound on' : 'Sound off';
-  };
-
-  soundToggle.addEventListener('click', async () => {
-    if (!backgroundAudio.paused || playRequested) {
-      playRequested = false;
-      updateSoundToggle(false);
-      backgroundAudio.pause();
-      soundStatus.textContent = '';
+  const updateMediaToggle = () => {
+    if (isStarting) {
       return;
     }
 
-    playRequested = true;
-    updateSoundToggle(true);
-    soundStatus.textContent = '';
+    const isPlaying = !backgroundAudio.paused && !heroVideo.paused;
+    mediaToggle.setAttribute('aria-pressed', String(isPlaying));
+    mediaToggle.setAttribute('aria-label', isPlaying ? 'Pause video and sound' : 'Play video with sound');
+    mediaLabel.textContent = isPlaying ? 'Pause video and sound' : 'Play video with sound';
+  };
+
+  mediaToggle.addEventListener('click', async () => {
+    mediaStatus.textContent = '';
+
+    if (isStarting || !backgroundAudio.paused || !heroVideo.paused) {
+      playAttempt += 1;
+      isStarting = false;
+      mediaToggle.removeAttribute('aria-busy');
+      backgroundAudio.pause();
+      heroVideo.pause();
+      updateMediaToggle();
+      return;
+    }
+
+    isStarting = true;
+    mediaToggle.setAttribute('aria-busy', 'true');
+    mediaToggle.setAttribute('aria-label', 'Starting video and sound');
+    mediaLabel.textContent = 'Starting...';
+    const currentAttempt = ++playAttempt;
 
     try {
-      await backgroundAudio.play();
+      await Promise.all([heroVideo.play(), backgroundAudio.play()]);
     } catch (error) {
-      if (!playRequested) {
+      if (currentAttempt !== playAttempt) {
         return;
       }
 
-      playRequested = false;
-      updateSoundToggle(false);
-      soundStatus.textContent = 'Background sound could not be played. Please try again.';
-      console.error('Background sound playback failed.', error);
+      backgroundAudio.pause();
+      heroVideo.pause();
+      mediaStatus.textContent = 'The video and audio could not be played. Please try again.';
+      console.error('Homepage video and audio playback failed.', error);
+    } finally {
+      if (currentAttempt === playAttempt) {
+        isStarting = false;
+        mediaToggle.removeAttribute('aria-busy');
+        updateMediaToggle();
+      }
     }
   });
 
-  backgroundAudio.addEventListener('play', () => {
-    playRequested = true;
-    updateSoundToggle(true);
-  });
-  backgroundAudio.addEventListener('pause', () => {
-    playRequested = false;
-    updateSoundToggle(false);
-  });
+  backgroundAudio.addEventListener('play', updateMediaToggle);
+  backgroundAudio.addEventListener('pause', updateMediaToggle);
+  heroVideo.addEventListener('play', updateMediaToggle);
+  heroVideo.addEventListener('pause', updateMediaToggle);
 }
 
 if (header && toggle && nav) {
@@ -115,6 +133,48 @@ if (header && toggle && nav) {
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 }
+
+document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+  const dropdownToggle = dropdown.querySelector('.nav-dropdown__toggle');
+
+  if (!dropdownToggle) {
+    return;
+  }
+
+  const setDropdownOpen = isOpen => {
+    dropdown.classList.toggle('is-open', isOpen);
+    dropdownToggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  dropdownToggle.addEventListener('click', () => {
+    setDropdownOpen(dropdownToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  dropdown.addEventListener('focusin', event => {
+    if (event.target !== dropdownToggle) {
+      setDropdownOpen(true);
+    }
+  });
+
+  dropdown.addEventListener('focusout', event => {
+    if (!(event.relatedTarget instanceof Node) || !dropdown.contains(event.relatedTarget)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !dropdown.contains(event.target)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setDropdownOpen(false);
+      dropdownToggle.focus();
+    }
+  });
+});
 
 const directorModal = document.querySelector('#director-modal');
 
@@ -221,13 +281,6 @@ if (directorModal instanceof HTMLDialogElement) {
 }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroVideo = document.querySelector('.hero--video .hero__media');
-
-if (heroVideo) {
-  heroVideo.play().catch(error => {
-    console.error('Unable to start homepage hero video playback.', error);
-  });
-}
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll(

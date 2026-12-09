@@ -29,7 +29,11 @@
 
       <nav class="desktop-nav" id="main-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="treatments.html">Programs</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown__link" href="treatments.html">Programs</a>
+          <button class="nav-dropdown__toggle" type="button" aria-label="Show Manca Sanctuary submenu" aria-controls="programs-submenu" aria-expanded="false"><span aria-hidden="true"></span></button>
+          <div class="nav-dropdown__menu" id="programs-submenu"><a href="manca-sanctuary.html">Manca Sanctuary</a></div>
+        </div>
         <a href="team.html">Our Team</a>
         <a href="healing-stories.html">Healing Stories</a>
         <a href="contact.html">Contact</a>
@@ -50,15 +54,20 @@
     <video
       class="hero__media"
       aria-hidden="true"
-      autoplay
       muted
       loop
       playsinline
       preload="none"
       poster="images/optimized/the-vine-branding-poster.jpg"
     >
-      <source src="video/Revised Building - The Vine Branding video for website 3.webm" type="video/mp4" />
+      <source src="video/NEW 2.2 The Vine Branding Video.webm" type="video/webm" />
     </video>
+    <button class="hero-media-toggle" id="hero-media-toggle" type="button" aria-label="Play video with sound" aria-pressed="false" aria-describedby="media-playback-status">
+      <svg class="hero-media-toggle__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"></path></svg>
+      <svg class="hero-media-toggle__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"></path></svg>
+      <span class="hero-media-toggle__label">Play video with sound</span>
+    </button>
+    <span class="visually-hidden" id="media-playback-status" role="status" aria-live="polite"></span>
   </section>
 
   <section class="hero hero--image" aria-labelledby="home-title">
@@ -480,7 +489,7 @@
             <div class="director-bio">
               <p class="eyebrow eyebrow-dark"><span aria-hidden="true"></span> A WARM WELCOME</p>
               <h2 id="director-modal-title">Welcome to The Manca Sanctuary.</h2>
-              <p class="director-role" id="director-modal-role">Co-Founder &middot; The Manca Sanctuary</p>
+              <p class="director-role" id="director-modal-role">Founder &middot; The Manca Sanctuary</p>
               <p>Nyoman Tjager is an Indonesian citizen and native of Tabanan, Bali, with an exceptional academic and professional background spanning law, economics, and corporate governance. He holds a Bachelor's Degree in Commercial Law from Gadjah Mada University (1976), a Master of Economics from Fordham University, New York (1987), and a Doctoral Degree in Law from Gadjah Mada University (2003). As President Commissioner.</p>
               <p>Nyoman Tjager will provide strategic governance oversight, leverage his government and private sector networks to facilitate permits and community integration, and ensure the business operates in full compliance with Indonesian law.</p>
             </div>
@@ -522,25 +531,6 @@
   <audio id="background-audio" loop preload="none">
     <source src="images/audio/Audio - REVISED The Vine Branding video for website 3.mp3" type="audio/mpeg">
   </audio>
-  <button
-    class="sound-toggle"
-    id="sound-toggle"
-    type="button"
-    aria-label="Turn background sound on"
-    aria-pressed="false"
-    aria-describedby="sound-status"
-  >
-    <svg class="sound-toggle__icon sound-toggle__icon--off" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-      <path d="m17 9 4 6m0-6-4 6"></path>
-    </svg>
-    <svg class="sound-toggle__icon sound-toggle__icon--on" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-      <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"></path>
-    </svg>
-    <span class="sound-toggle__label">Sound off</span>
-  </button>
-  <span class="visually-hidden" id="sound-status" role="status" aria-live="polite"></span>
 
   <script src="site.js"></script>
 </body>

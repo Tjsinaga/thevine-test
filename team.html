@@ -27,7 +27,11 @@
       </a>
       <nav class="desktop-nav" id="main-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="treatments.html">Programs</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown__link" href="treatments.html">Programs</a>
+          <button class="nav-dropdown__toggle" type="button" aria-label="Show Manca Sanctuary submenu" aria-controls="programs-submenu" aria-expanded="false"><span aria-hidden="true"></span></button>
+          <div class="nav-dropdown__menu" id="programs-submenu"><a href="manca-sanctuary.html">Manca Sanctuary</a></div>
+        </div>
         <a href="team.html" aria-current="page">Our Team</a>
         <a href="healing-stories.html">Healing Stories</a>
         <a href="contact.html">Contact</a>
