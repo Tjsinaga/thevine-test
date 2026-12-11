@@ -2536,11 +2536,11 @@ body.director-modal-open {
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 22px 14px 12px;
+  padding: 22px 14px 10px;
   color: var(--color-white);
   background: linear-gradient(180deg, transparent, rgba(14, 32, 30, 0.76));
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.60rem;
+  font-weight: 500  ;
 }
 
 .manca-lifestyle__grid {
