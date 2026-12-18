@@ -1,0 +1,356 @@
+.residence-page {
+  --residence-forest: var(--color-pine);
+  --residence-leaf: var(--color-sage);
+  --residence-cream: var(--color-cream);
+  --residence-highlight: var(--color-sage-light);
+  --residence-charcoal: var(--color-ink);
+  --residence-serif: var(--font-display);
+  --residence-sans: var(--font-body);
+  color: var(--residence-charcoal);
+  background: var(--residence-cream);
+  font-family: var(--residence-sans);
+}
+
+.residence-page *,
+.residence-page *::before,
+.residence-page *::after {
+  box-sizing: border-box;
+}
+
+.residence-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.residence-container {
+  width: min(100% - 40px, 1180px);
+  margin-inline: auto;
+}
+
+.residence-hero {
+  position: relative;
+  display: flex;
+  min-height: 660px;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: var(--residence-forest) url("images/optimized/Wellness_Manca_Resort_2.jpg") center 48% / cover no-repeat;
+}
+
+.residence-hero::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 42, 23, 0.88) 0%, rgba(15, 42, 23, 0.64) 48%, rgba(15, 42, 23, 0.18) 100%);
+  content: "";
+}
+
+.residence-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-block: 145px 90px;
+}
+
+.residence-label {
+  margin: 0 0 22px;
+  color: #d4e5d7;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.residence-hero h1 {
+  max-width: 780px;
+  margin: 0;
+  font-family: var(--residence-serif);
+  font-size: clamp(2.35rem, 4.5vw, 4rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.residence-hero__subheadline {
+  margin: 24px 0 12px;
+  color: #d4e5d7;
+  font-family: var(--residence-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+}
+
+.residence-hero__description {
+  max-width: 620px;
+  margin: 0 0 30px;
+  color: #fff;
+  font-size: 1.04rem;
+  line-height: 1.8;
+}
+
+.residence-section {
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+.residence-section--tint {
+  background: var(--color-sage-light);
+}
+
+.residence-section-heading {
+  max-width: 740px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.residence-section-heading p {
+  margin: 0 0 12px;
+  color: #365e47;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.residence-section-heading h2 {
+  margin: 0;
+  color: var(--residence-forest);
+  font-family: var(--residence-serif);
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.residence-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.residence-pillar {
+  min-height: 220px;
+  padding: 27px 25px;
+  border: 1px solid rgba(23, 61, 56, 0.1);
+  border-radius: 18px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.residence-pillar:hover {
+  transform: translateY(-4px);
+  border-color: rgba(111, 139, 115, 0.55);
+  box-shadow: 0 16px 34px rgba(23, 61, 56, 0.12);
+}
+
+.residence-pillar__icon,
+.residence-highlight__icon {
+  width: 38px;
+  height: 38px;
+  color: var(--residence-leaf);
+}
+
+.residence-pillar h3 {
+  margin: 16px 0 8px;
+  color: var(--residence-forest);
+  font-family: var(--residence-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.residence-pillar p {
+  margin: 0;
+  color: var(--color-body);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.residence-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.residence-gallery figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-sage-light);
+  box-shadow: var(--shadow-card);
+}
+
+.residence-gallery img {
+  width: 100%;
+  height: clamp(150px, 28vw, 270px);
+  object-fit: cover;
+}
+
+.residence-gallery figcaption {
+  padding: 13px 15px 15px;
+  color: var(--residence-forest);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.residence-philosophy {
+  padding-block: clamp(56px, 7vw, 84px);
+  color: var(--residence-cream);
+  background: var(--residence-forest);
+}
+
+.residence-philosophy__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 26px;
+}
+
+.residence-philosophy blockquote {
+  margin: 0;
+  color: var(--residence-cream);
+  font-family: var(--residence-serif);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.residence-philosophy p {
+  max-width: 540px;
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.residence-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.residence-highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 8px 24px rgba(23, 61, 56, 0.06);
+}
+
+.residence-highlight__icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+}
+
+.residence-highlight p {
+  margin: 0;
+  color: var(--residence-forest);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.residence-cta {
+  padding-block: 24px 76px;
+  background: var(--color-sage-light);
+}
+
+.residence-cta__bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--residence-cream);
+  box-shadow: var(--shadow-card);
+}
+
+.residence-cta h2 {
+  margin: 0;
+  color: var(--residence-forest);
+  font-family: var(--residence-serif);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+  .residence-container {
+    width: min(100% - 56px, 1180px);
+  }
+
+  .residence-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .residence-gallery {
+    gap: 22px;
+  }
+
+  .residence-gallery img {
+    height: 250px;
+  }
+
+  .residence-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .residence-cta__bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 36px;
+  }
+}
+
+@media (min-width: 960px) {
+  .residence-container {
+    width: min(100% - 80px, 1180px);
+  }
+
+  .residence-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .residence-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .residence-gallery img {
+    height: 230px;
+  }
+
+  .residence-philosophy__inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 80px;
+  }
+
+  .residence-highlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .residence-hero {
+    min-height: 700px;
+    background-position: 58% center;
+  }
+
+  .residence-hero::before {
+    background: linear-gradient(90deg, rgba(15, 42, 23, 0.88), rgba(15, 42, 23, 0.58));
+  }
+
+  .residence-hero__content {
+    padding-top: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .residence-page *,
+  .residence-page *::before,
+  .residence-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
